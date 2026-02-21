@@ -8,14 +8,17 @@
  * Text Domain:     sample-plugin
  * Domain Path:     /languages
  * Version:         0.1.0
+ * Requires at least: 6.0
+ * Requires PHP:    7.4
  *
- * @package         Sample_Plugin
+ * @package         Vendor\SamplePlugin
  */
 
-function sample_plugin_greet( $name ) {
-	return 'Hello, ' . $name . '!';
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
 }
 
-function sample_plugin_format_price( $price ) {
-	return '$' . number_format( $price, 2 );
-}
+require_once __DIR__ . '/vendor/autoload.php';
+require_once __DIR__ . '/src/Functions.php';
+
+\Vendor\SamplePlugin\Plugin::instance();
