@@ -38,4 +38,24 @@ class SampleTest extends WP_UnitTestCase {
 		$result = sample_plugin_format_price( 1000 );
 		$this->assertEquals( '$1,000.00', $result );
 	}
+
+	/**
+	 * Ensure the admin menu action is registered by the plugin.
+	 */
+	public function test_admin_menu_hook_registered() {
+		// instantiate explicitly in case it wasn't already
+		$admin = \Vendor\SamplePlugin\Admin\Admin::instance();
+		$this->assertNotFalse( has_action( 'admin_menu', array( $admin, 'add_menu_page' ) ) );
+	}
+
+	/**
+	 * Rendering the admin page should produce expected output.
+	 */
+	public function test_admin_page_output() {
+		$admin = \Vendor\SamplePlugin\Admin\Admin::instance();
+		ob_start();
+		$admin->render_admin_page();
+		$output = ob_get_clean();
+		$this->assertStringContainsString( 'Welcome to the admin page', $output );
+	}
 }

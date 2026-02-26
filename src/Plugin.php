@@ -152,6 +152,10 @@ final class Plugin {
 	private function load_classes() {
 		new Greet();
 		new Formatter();
+		// initialize admin integration in the admin area
+		// always initialize the admin helper; the class itself will only register
+		// an admin_menu hook (which has no effect on front-end requests).
+		new \Vendor\SamplePlugin\Admin\Admin();
 	}
 
 	/**
